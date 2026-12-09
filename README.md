@@ -7,9 +7,34 @@
 PC installed with SCILAB. 
 
 # PROGRAM: 
+clc; clear; close;
+
+N = 21;
+wc = %pi / 2;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = wc / %pi; else hd(n+1) = sin(wc * (n - alpha)) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 1 - (2 * abs(n - alpha)) / (N - 1); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
+# calculation:
+<img width="793" height="1280" alt="BR1" src="https://github.com/user-attachments/assets/f742068c-b947-4797-84d8-de6e4b4a25da" />
+<img width="687" height="1280" alt="BR2" src="https://github.com/user-attachments/assets/7736234a-8458-4a1b-80ef-403361497c0e" />
+<img width="794" height="1280" alt="BR3" src="https://github.com/user-attachments/assets/f78be40d-ffe0-4a21-9e04-f77a49b29ff8" />
 
 
 # OUTPUT: 
+<img width="1917" height="896" alt="image" src="https://github.com/user-attachments/assets/3d44d205-48f4-49ae-b720-da71b250cc1d" />
 
 
 # RESULT: 
@@ -23,8 +48,28 @@ PC installed with SCILAB.
 
 # PROGRAM: 
 
+clc; clear; close;
 
+N = 21;
+wc = %pi / 2;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = 1 - (wc / %pi); else hd(n+1) = -sin(wc * (n - alpha)) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 1 - (2 * abs(n - alpha)) / (N - 1); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
 # OUTPUT: 
+<img width="1917" height="892" alt="image" src="https://github.com/user-attachments/assets/66eda580-02c5-4d22-a591-5ede883d502a" />
 
 
 # RESULT: 
@@ -37,8 +82,29 @@ PC installed with SCILAB.
 
 # PROGRAM: 
 
+clc; clear; close;
 
+N = 21;
+wc1 = %pi / 4;
+wc2 = 3 * %pi / 4;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = (wc2 - wc1) / %pi; else hd(n+1) = (sin(wc2 * (n - alpha)) - sin(wc1 * (n - alpha))) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 1 - (2 * abs(n - alpha)) / (N - 1); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
 # OUTPUT: 
+<img width="1917" height="893" alt="image" src="https://github.com/user-attachments/assets/c39fecb5-d098-462f-b9e5-84ca4fc23f7a" />
 
 
 # RESULT: 
@@ -50,9 +116,30 @@ Thus design of BAND pass FIR digital filter using-Barlettr-Window waveforms were
 PC installed with SCILAB. 
 
 # PROGRAM: 
+clc; clear; close;
 
+N = 21;
+wc1 = %pi / 4;
+wc2 = 3 * %pi / 4;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = 1 - ((wc2 - wc1) / %pi); else hd(n+1) = (sin(wc1 * (n - alpha)) - sin(wc2 * (n - alpha))) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 1 - (2 * abs(n - alpha)) / (N - 1); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
 
 # OUTPUT: 
+<img width="1917" height="890" alt="image" src="https://github.com/user-attachments/assets/0258f9f9-06cc-43a6-95a0-1f57e951616a" />
 
 
 # RESULT: 
